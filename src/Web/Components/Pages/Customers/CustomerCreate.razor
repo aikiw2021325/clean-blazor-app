@@ -1,0 +1,42 @@
+@page "/customers/new"
+@rendermode InteractiveServer
+
+<PageTitle>顧客登録</PageTitle>
+
+<h1>顧客登録</h1>
+
+@if (errorMessage is not null)
+{
+    <div class="alert alert-danger">@errorMessage</div>
+}
+
+<EditForm Model="model" OnValidSubmit="SubmitAsync">
+    <DataAnnotationsValidator />
+
+    <div class="mb-3" style="max-width: 480px">
+        <label class="form-label">顧客コード</label>
+        <InputText class="form-control" @bind-Value="model.Code" />
+        <ValidationMessage For="@(() => model.Code)" />
+    </div>
+
+    <div class="mb-3" style="max-width: 480px">
+        <label class="form-label">顧客名</label>
+        <InputText class="form-control" @bind-Value="model.Name" />
+        <ValidationMessage For="@(() => model.Name)" />
+    </div>
+
+    <div class="mb-3" style="max-width: 320px">
+        <label class="form-label">電話番号</label>
+        <InputText class="form-control" @bind-Value="model.PhoneNumber" />
+        <ValidationMessage For="@(() => model.PhoneNumber)" />
+    </div>
+
+    <div class="mb-3" style="max-width: 640px">
+        <label class="form-label">住所</label>
+        <InputText class="form-control" @bind-Value="model.Address" />
+        <ValidationMessage For="@(() => model.Address)" />
+    </div>
+
+    <button class="btn btn-primary" type="submit">登録</button>
+    <a class="btn btn-secondary" href="customers">キャンセル</a>
+</EditForm>

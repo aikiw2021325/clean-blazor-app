@@ -1,0 +1,47 @@
+@page "/products/{Id:guid}"
+@rendermode InteractiveServer
+
+<PageTitle>商品編集</PageTitle>
+
+<h1>商品編集</h1>
+
+@if (errorMessage is not null)
+{
+    <div class="alert alert-danger">@errorMessage</div>
+}
+
+@if (model is null)
+{
+    <p>読み込み中...</p>
+}
+else
+{
+    <EditForm Model="model" OnValidSubmit="SubmitAsync">
+        <DataAnnotationsValidator />
+
+        <div class="mb-3" style="max-width: 480px">
+            <label class="form-label">商品コード</label>
+            <input class="form-control" value="@model.Code" disabled />
+        </div>
+
+        <div class="mb-3" style="max-width: 480px">
+            <label class="form-label">商品名</label>
+            <InputText class="form-control" @bind-Value="model.Name" />
+            <ValidationMessage For="@(() => model.Name)" />
+        </div>
+
+        <div class="mb-3" style="max-width: 240px">
+            <label class="form-label">単価(税抜)</label>
+            <InputNumber class="form-control" @bind-Value="model.UnitPrice" />
+            <ValidationMessage For="@(() => model.UnitPrice)" />
+        </div>
+
+        <div class="form-check mb-3">
+            <InputCheckbox class="form-check-input" @bind-Value="model.IsActive" id="isActive" />
+            <label class="form-check-label" for="isActive">有効(チェックを外すと廃番)</label>
+        </div>
+
+        <button class="btn btn-primary" type="submit">更新</button>
+        <a class="btn btn-secondary" href="products">キャンセル</a>
+    </EditForm>
+}

@@ -1,0 +1,35 @@
+@page "/customers"
+@rendermode InteractiveServer
+
+<PageTitle>顧客一覧</PageTitle>
+
+<h1>顧客</h1>
+
+<div class="mb-3 d-flex gap-2">
+    <input class="form-control" style="max-width: 320px" placeholder="コード・顧客名で検索"
+           @bind="searchText" @bind:after="SearchAsync" />
+    <a class="btn btn-primary" href="customers/new">新規登録</a>
+</div>
+
+@if (customers is null)
+{
+    <p>読み込み中...</p>
+}
+else if (customers.Count == 0)
+{
+    <p>該当する顧客がありません。</p>
+}
+else
+{
+    <QuickGrid Items="@customers.AsQueryable()" Class="table table-striped table-hover">
+        <PropertyColumn Property="@(c => c.Code)" Title="コード" Sortable="true" />
+        <PropertyColumn Property="@(c => c.Name)" Title="顧客名" Sortable="true" />
+        <PropertyColumn Property="@(c => c.PhoneNumber)" Title="電話番号" />
+        <TemplateColumn Title="状態">
+            @(context.IsActive ? "有効" : "無効")
+        </TemplateColumn>
+        <TemplateColumn Title="操作">
+            <a class="btn btn-sm btn-outline-secondary" href="@($"customers/{context.Id}")">編集</a>
+        </TemplateColumn>
+    </QuickGrid>
+}
